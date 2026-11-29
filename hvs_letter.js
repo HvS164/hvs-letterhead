@@ -34,15 +34,16 @@ const logo = (w, h) => new ImageRun({ type: "png", data: LOGO, transformation: {
 const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
 const noBorders = { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none };
 
-// letterhead: logo left, contact line right
+// letterhead: logo left on black, one contact line right, vertically centred on the logo
+const HW = 1900;
 const head = new Table({
-  width: { size: CW, type: WidthType.DXA }, columnWidths: [2700, CW - 2700], layout: "fixed", borders: noBorders,
+  width: { size: CW, type: WidthType.DXA }, columnWidths: [HW, CW - HW], layout: "fixed", borders: noBorders,
   rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 2700, type: WidthType.DXA }, borders: noBorders,
-      children: [P([logo(178, 124)], { noLine: true })] }),
-    new TableCell({ width: { size: CW - 2700, type: WidthType.DXA }, borders: noBorders, verticalAlign: "bottom",
-      children: [P([R(`35 Fricker Rd, Illovo, Sandton | ${TEL}`, { size: 16 })], { align: AlignmentType.RIGHT, after: 0 }),
-        P([R("enquiries@hvslegal.co.za | www.hvslegal.co.za", { size: 16 })], { align: AlignmentType.RIGHT, after: 60 })] }),
+    new TableCell({ width: { size: HW, type: WidthType.DXA }, borders: noBorders,
+      children: [P([logo(120, 84)], { noLine: true })] }),
+    new TableCell({ width: { size: CW - HW, type: WidthType.DXA }, borders: noBorders, verticalAlign: "center",
+      children: [P([R(`35 Fricker Rd, Illovo, Sandton | ${TEL} | enquiries@hvslegal.co.za | www.hvslegal.co.za`, { size: 16 })],
+        { align: AlignmentType.RIGHT, after: 0, noLine: true })] }),
   ] })],
 });
 
