@@ -2,12 +2,12 @@
 // Needs: docx (npm), logo at ~/letterhead/logo.png (written from the skill).
 const fs = require("fs"), os = require("os"), path = require("path");
 const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, AlignmentType,
-  BorderStyle, WidthType, ShadingType, Footer, PageBreak, TabStopType } = require("docx");
+  BorderStyle, WidthType, ShadingType, Footer, PageBreak, TabStopType, PageNumber } = require("docx");
 
 const spec = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const LOGO = fs.readFileSync(spec.logo || path.join(os.homedir(), "letterhead", "logo.png"));
 const GOLD = "AE8A3D", FONT = "Arial", SZ = 20, CW = 9306;
-const TEL = "010 141 2084";
+const TEL = "010 143 0185"; // old number kept while the number change is on hold (20 Nov 2026)
 
 // "**bold**" and "*italic*" inside strings become runs
 function runs(s, base = {}) {
@@ -112,7 +112,7 @@ if (spec.type === "engagement" && spec.trust !== false) {
 const footer = new Footer({ children: [
   P([R("")], { after: 80, border: { top: { color: GOLD, space: 1, style: BorderStyle.SINGLE, size: 12 } } }),
   P([logo(77, 54)], { align: AlignmentType.CENTER, noLine: true }),
-  P([R("Director: Hyran van Schalkwyk", { i: true, color: "777777", size: 16 })], { align: AlignmentType.CENTER, after: 0 }),
+  P([R("Director: Hyran van Schalkwyk  |  Page ", { i: true, color: "777777", size: 16 }), new TextRun({ children: [PageNumber.CURRENT], italics: true, font: FONT, size: 16, color: "777777" })], { align: AlignmentType.CENTER, after: 0 }),
 ] });
 
 const doc = new Document({ sections: [{
