@@ -86,6 +86,12 @@ for (const blk of spec.body) {
   }
   else if (blk.p !== undefined) body.push(P(runs(blk.p), { align: AlignmentType.JUSTIFIED, after: 140, line: 300 }));
   else if (blk.table) { body.push(table(blk.table)); body.push(P([R("")], { after: 120 })); }
+  else if (blk.list) {
+    // Lettered items inside a clause: (a), (b), (c). "under" is the clause level they sit beneath (default 2).
+    const left = { 1: 1340, 2: 2200, 3: 3200 }[blk.under || 2];
+    blk.list.forEach((t, k) => body.push(P([R("(" + String.fromCharCode(97 + k) + ")\t"), ...runs(t)], { align: AlignmentType.JUSTIFIED,
+      after: k === blk.list.length - 1 ? 140 : 60, line: 300, indent: { left, hanging: 640 }, tabs: [{ type: TabStopType.LEFT, position: left }] })));
+  }
 }
 
 if (spec.type === "engagement") body.push(new Paragraph({ children: [new PageBreak()] }));
