@@ -7,7 +7,7 @@ const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCe
 const spec = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const LOGO = fs.readFileSync(spec.logo || path.join(os.homedir(), "letterhead", "logo.png"));
 const GOLD = "AE8A3D", FONT = "Arial", SZ = 20, CW = 9306;
-const TEL = "010 143 0185"; // old number kept while the number change is on hold (20 Nov 2026)
+const TEL = "065 074 8264"; // firm mobile and WhatsApp; Regus lines no longer used (Dec 2026)
 
 // "**bold**" and "*italic*" inside strings become runs
 function runs(s, base = {}) {
