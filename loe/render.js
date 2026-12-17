@@ -64,10 +64,11 @@ function sigRow(label, t, h) {
       children: [P([tag(t)], { after: 0, align: AlignmentType.LEFT })] })] });
 }
 const body = [letterhead, rule()];
-let i = 0, inSign = false;
+let li = 0, i = 0, inSign = false;
 while (i < lines.length) {
   let l = lines[i].trim();
   if (!l) { i++; continue; }
+  if (!/^[-*]\s/.test(l)) li = 0;
   if (l.startsWith("|")) { const t = []; while (i < lines.length && lines[i].trim().startsWith("|")) t.push(lines[i++].trim()); body.push(mdTable(t), P([new TextRun("")], { after: 60 })); continue; }
   if (/^OUR REF:/.test(l)) { const [a, b] = l.split(/\s{2,}|\t/); body.push(P([...runs(a, { b: true }), new TextRun({ text: "\t" + (b || "YOUR REF:"), font: F, size: 20, bold: true })], { tabs: [{ type: TabStopType.LEFT, position: 5000 }], align: AlignmentType.LEFT })); i++; continue; }
   if (/^RE:/.test(l)) { body.push(rule(), P(runs(l.replace(/\*\*/g, ""), { b: true }), { align: AlignmentType.CENTER, after: 60 }), rule()); i++; continue; }
@@ -88,7 +89,7 @@ while (i < lines.length) {
   const m = l.match(/^(\d+(?:\.\d+)+|\d+\.[a-z]|[a-z]\))\s+(.*)$/);
   if (/^\*\*\d+\.\s/.test(l)) body.push(P(runs(l), { before: 120, keepNext: true, align: AlignmentType.LEFT }));
   else if (m) body.push(P([new TextRun({ text: m[1] + "\t", font: F, size: 20 }), ...runs(m[2])], { keepNext: /:$/.test(m[2]), indent: { left: 720, hanging: 720 }, tabs: [{ type: TabStopType.LEFT, position: 720 }] }));
-  else if (/^[-*]\s/.test(l)) body.push(P([new TextRun({ text: "\u2022\t", font: F, size: 20 }), ...runs(l.slice(2))], { indent: { left: 1080, hanging: 360 }, tabs: [{ type: TabStopType.LEFT, position: 1080 }], after: 40 }));
+  else if (/^[-*]\s/.test(l)) body.push(P([new TextRun({ text: "(" + String.fromCharCode(97 + li++) + ")\t", font: F, size: 20 }), ...runs(l.slice(2))], { indent: { left: 1440, hanging: 720 }, tabs: [{ type: TabStopType.LEFT, position: 1440 }], after: 40 }));
   else body.push(P(runs(l), { align: inSign || /^(TO:|Dear|\[Date)/.test(l) ? AlignmentType.LEFT : AlignmentType.JUSTIFIED, after: inSign ? 0 : 100, keepNext: inSign }));
   i++;
 }
