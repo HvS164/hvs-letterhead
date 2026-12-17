@@ -1,0 +1,90 @@
+{
+ "body": [
+  {
+   "title": "POST-CONSULTATION REPORT"
+  },
+  {
+   "subtitle": "Client or company  /  Short matter description"
+  },
+  {
+   "tagline": "One line on what the report covers"
+  },
+  {
+   "meta": [
+    [
+     "Consultation",
+     "[date], [online / in person]",
+     "Report date",
+     "[date]"
+    ],
+    [
+     "Client",
+     "[name]",
+     "Prepared by",
+     "Hyran van Schalkwyk"
+    ]
+   ]
+  },
+  {
+   "box": [
+    "**CONFIDENTIAL AND LEGALLY PRIVILEGED.** Prepared for [client] alone."
+   ]
+  },
+  {
+   "h": "1 Purpose and status of this report"
+  },
+  {
+   "n": "1.1",
+   "text": "[text]"
+  },
+  {
+   "h": "2 Advice"
+  },
+  {
+   "sh": "2.1   [sub-heading]"
+  },
+  {
+   "n": "2.1.1",
+   "text": "Please note:"
+  },
+  {
+   "l": [
+    "first item;",
+    "second item; and",
+    "third item."
+   ]
+  },
+  {
+   "t": {
+    "w": [
+     2700,
+     4638,
+     2300
+    ],
+    "rows": [
+     [
+      "Scenario",
+      "What happens",
+      "Likely timing"
+     ],
+     [
+      "A. [scenario]",
+      "[what happens]",
+      "[timing]"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "**Recommendation:** [option]."
+  },
+  {
+   "sign": [
+    "**HvS ATTORNEYS**",
+    "Per: H VAN SCHALKWYK",
+    "Director | B.Soc.Sci (cum laude) LLB",
+    "Tel: 065 074 8264 | director@hvslegal.co.za"
+   ]
+  }
+ ]
+}
