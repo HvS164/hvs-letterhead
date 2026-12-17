@@ -16,6 +16,6 @@ pip install --break-system-packages pymupdf   # if missing
 python3 -W ignore loe/fill.py out.pdf "<YYMMDD> Letter of Engagement - <matter> - <Surname> - <REF>.pdf" [schedule.pdf]
 ```
 
-render.js stops with a list of faults if the letter contains: a section 35(7) citation; the "takes effect, and we act for you" sentence; trust details held back; the old 010 numbers; R1 210; an em dash; a missing trust details list; or an unfilled placeholder. Where Hyran has approved an exception for a matter, pass `--allow "<rule>"` (for example `--allow "R1 210"`) and say so when delivering.
+render.js stops with a list of faults if the letter contains: a section 35(7) citation; the "takes effect, and we act for you" sentence; trust details held back; the old 010 numbers; R1 210; an em dash; a missing trust details table; a named third-party payer in clause 2.2; or an unfilled placeholder. Where Hyran has approved an exception for a matter, pass `--allow "<rule>"` (for example `--allow "R1 210"`) and say so when delivering.
 
 fill.py adds the signature, full name, capacity (only where the letter asks for it) and date fields for each signer, appends any fee schedule as the annexure with an initials field, and removes the field markers.

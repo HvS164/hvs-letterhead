@@ -1,4 +1,4 @@
-// Usage: node render.js draft.md out.docx   (logos: header_logo.png, footer_logo.png in cwd)
+// Usage: node render.js letter.md out.docx [--allow "<rule>"]   (logo: logo.png from the repo root, beside the script, or in the working folder)
 const fs = require("fs");
 const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, AlignmentType,
   BorderStyle, ShadingType, Footer, PageNumber, TableLayoutType, VerticalAlign, TabStopType, PageBreak } = require("docx");
@@ -14,11 +14,12 @@ const allow = process.argv.slice(4).filter((a, k, all) => all[k - 1] === "--allo
 const RULES = [
   ["s35(7)", /35\(7\)/, "Remove the section 35(7) sentence (v3.2 clause 5.4)."],
   ["takes-effect", /takes effect, and we act for you/i, "Clause 1.2 ends at 'no steps on your behalf'."],
-  ["trust-held-back", /send you our trust account details/i, "Put the trust details in the letter as the clause 5.2 list."],
+  ["trust-held-back", /send you our trust account details/i, "Put the trust details in the letter as the clause 5.2 table."],
   ["old-number", /010 14[13] (0185|2084)/, "Use 065 074 8264."],
   ["R1 210", /R1 210/, "R1 210 is not quoted to clients without Hyran's approval."],
   ["em-dash", /\u2014/, "No em dashes."],
-  ["no-trust-list", null, "The trust details list (account 63145380985) is missing."],
+  ["no-trust-list", null, "The trust details table (account 63145380985) is missing."],
+  ["payer-named", /Payment of our fees by (?!a third party)/i, "Clause 2.2 stays generic: 'Payment of our fees by a third party'. Never name the payer."],
   ["placeholder", /\[(HYRAN TO|VARIES|Date:)/, "A placeholder is still in the letter."],
 ];
 const faults = RULES.filter(([id, re]) => !allow.includes(id) && (re ? re.test(md) : !/63145380985/.test(md)));
@@ -31,7 +32,10 @@ const P = (ch, o = {}) => new Paragraph({ children: ch, alignment: o.align || Al
   spacing: o.img ? { before: 0, after: o.after ?? 0 } : { before: o.before || 0, after: o.after ?? 100, line: 264 }, indent: o.indent, tabStops: o.tabs, border: o.border });
 const nob = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
 const rule = () => P([new TextRun("")], { after: 100, border: { bottom: { color: GOLD, space: 1, style: BorderStyle.SINGLE, size: 12 } } });
-const LOGO = require("path").join(__dirname, "..", "logo.png");
+const path = require("path");
+const LOGO = [path.join(__dirname, "..", "logo.png"), path.join(__dirname, "logo.png"), path.resolve("logo.png"), path.resolve("header_logo.png")]
+  .find(f => fs.existsSync(f));
+if (!LOGO) { console.error("logo.png not found. Download it from the repo root next to render.js or into the working folder."); process.exit(1); }
 const hdr = fs.readFileSync(LOGO), ftr = fs.readFileSync(LOGO);
 const letterhead = new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [1900, 7406], layout: TableLayoutType.FIXED,
   borders: { top: nob, bottom: nob, left: nob, right: nob, insideHorizontal: nob, insideVertical: nob },
@@ -54,7 +58,7 @@ function mdTable(rows) {
       margins: { top: 50, bottom: 50, left: 90, right: 90 }, shading: i === 0 ? { type: ShadingType.CLEAR, fill: "F2EEE6", color: "auto" } : undefined,
       children: [P(runs(c, { b: i === 0 }), { after: 0, keepNext: i < cells.length - 1, align: j === n - 1 && fee ? AlignmentType.RIGHT : AlignmentType.LEFT })] })) })) });
 }
-// SigniFlow tags: white text at the bottom-left of each field box
+// Field markers: white text at the bottom-left of each field box, replaced by fill.py with form fields
 const tag = t => new TextRun({ text: t, font: F, size: 8, color: "FFFFFF" });
 function sigRow(label, t, h) {
   return new TableRow({ cantSplit: true, height: { value: h, rule: "exact" }, children: [
