@@ -82,7 +82,7 @@ for (const blk of spec.body) {
     const ind = lvl === 1 ? { left: 700, hanging: 700 } : lvl === 2 ? { left: 1560, hanging: 860 } : { left: 2560, hanging: 1000 };
     const num = lvl === 1 && !String(blk.n).endsWith(".") ? blk.n + "." : blk.n;
     body.push(P([R(num + "\t"), ...runs(blk.text)], { align: AlignmentType.JUSTIFIED, after: 140, line: 300,
-      indent: ind, tabs: [{ type: TabStopType.LEFT, position: ind.left }] }));
+      indent: ind, tabs: [{ type: TabStopType.LEFT, position: ind.left }], keepNext: /:\s*$/.test(blk.text) }));
   }
   else if (blk.p !== undefined) body.push(P(runs(blk.p), { align: AlignmentType.JUSTIFIED, after: 140, line: 300 }));
   else if (blk.table) { body.push(table(blk.table)); body.push(P([R("")], { after: 120 })); }
@@ -90,7 +90,7 @@ for (const blk of spec.body) {
     // Lettered items inside a clause: (a), (b), (c). "under" is the clause level they sit beneath (default 2).
     const left = { 1: 1340, 2: 2200, 3: 3200 }[blk.under || 2];
     blk.list.forEach((t, k) => body.push(P([R("(" + String.fromCharCode(97 + k) + ")\t"), ...runs(t)], { align: AlignmentType.JUSTIFIED,
-      after: k === blk.list.length - 1 ? 140 : 60, line: 300, indent: { left, hanging: 640 }, tabs: [{ type: TabStopType.LEFT, position: left }] })));
+      after: k === blk.list.length - 1 ? 140 : 60, line: 300, keepNext: k < blk.list.length - 1, indent: { left, hanging: 640 }, tabs: [{ type: TabStopType.LEFT, position: left }] })));
   }
 }
 
